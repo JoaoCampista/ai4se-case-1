@@ -223,6 +223,10 @@ class Tooling(RepoCase):
         pristine = self.root.parent / 'pristine'
         for folder in ('scripts', '.claude', '.specs'):
             shutil.copytree(SOURCE / folder, pristine / folder, ignore=shutil.ignore_patterns('__pycache__'))
+        # The copy is put back in the distributed state: this suite also runs inside a project that finished its bootstrap.
+        product = pristine / '.specs/product/product-spec.md'
+        product.write_text(product.read_text().replace('bootstrap: complete', 'bootstrap: pending'))
+        (pristine / '.claude/deploy-stage.json').unlink(missing_ok=True)
         (pristine / '.claude/harness.json').write_text(json.dumps(dict(roles=dict(design=dict(paths=['apps/web/src'])), infra_roots=[], fences=[])))
         result = self.run_cmd(['python3', '-m', 'unittest', 'test_harness.Harness.test_distributed_configuration_is_inert_and_valid'], cwd=pristine / 'scripts/tests', env=env, ok=False)
         self.assertNotEqual(result.returncode, 0)

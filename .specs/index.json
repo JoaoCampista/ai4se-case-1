@@ -7,9 +7,33 @@
       "status": "accepted"
     },
     {
+      "id": "ADR-002",
+      "path": ".specs/adr/ADR-002-stack-typescript-react-node.md",
+      "kind": "adr",
+      "status": "in_review"
+    },
+    {
       "id": "CONST-001",
       "path": ".specs/constitution/constitution.md",
       "kind": "constitution",
+      "status": "in_review"
+    },
+    {
+      "id": "DS-00-arquitetura",
+      "path": ".specs/design-system/DS-00-arquitetura.md",
+      "kind": "design_system_spec",
+      "status": "in_review"
+    },
+    {
+      "id": "DS-06-testes",
+      "path": ".specs/design-system/DS-06-testes.md",
+      "kind": "design_system_spec",
+      "status": "in_review"
+    },
+    {
+      "id": "DS-07-nomes",
+      "path": ".specs/design-system/DS-07-nomes.md",
+      "kind": "design_system_spec",
       "status": "in_review"
     },
     {
@@ -37,19 +61,37 @@
       "status": "in_review"
     },
     {
+      "id": "F-SETUP-V1",
+      "path": ".specs/features/F-SETUP-V1/spec.md",
+      "kind": "feature_spec",
+      "status": "in_review"
+    },
+    {
+      "id": "TASKS-F-SETUP-V1",
+      "path": ".specs/features/F-SETUP-V1/tasks.md",
+      "kind": "tasks",
+      "status": "in_review"
+    },
+    {
       "id": "PROD-001",
       "path": ".specs/product/product-spec.md",
       "kind": "product_spec",
-      "status": "draft"
+      "status": "in_review"
     }
   ],
   "hashes": {
     "ADR-001": "337ccc0795a8ec410f476a771748a9914514eb82dfa1ceda1db4c2787f1364a5",
-    "CONST-001": "dc0c322afe265f5a383779dffff19b6dcd60b169e7d2f1d890fd5c71fe1145fa",
+    "ADR-002": "fc02ea134b78941d1e33b1c7ac5594e386b2b830a194cff3ff0a77469b875943",
+    "CONST-001": "a22bc72537727da69714cf52f79c8f1886a9ba9691f9e969d6db9d7ebfa9330d",
+    "DS-00-arquitetura": "5649dce29dabae6e7941b52caa530a6c9ab95c0b26eb7b25bf58ff7e22830b67",
+    "DS-06-testes": "8fda47a90e4a07fad48dc044e19d7777c99eaceb963691ae99010bd2882193de",
+    "DS-07-nomes": "04ae825dbd57d21a87618c081c3d7fa5694cf1a7758ae7335fc47483436faa79",
     "PLAN-F-SDD-TOOLING-V1": "967fb2dcf63c1046d3deaef371361752ebdce8c3fe4c8635ea067c2ba5e1fb96",
     "RISK-F-SDD-TOOLING-V1": "77c70136812505f03939f29b5d6001a7c9e75efa1413f6b5517dbaf40b67d447",
     "F-SDD-TOOLING-V1": "dda60b4d013d4a28875e2af377556a4963aedbe0b6963a869de49074b6f40c4c",
     "TASKS-F-SDD-TOOLING-V1": "c5118513cb1bad77fedb8822539ce5e427946fcce6c9a6e6ee00011a627f6c1c",
-    "PROD-001": "64d66f6697ad9fae81cc0e9b84678a8555a558489da3f6d40e506a4b4ee8753f"
+    "F-SETUP-V1": "28f62d097d92019c8f9d885f679cc20dfa0e521526be093ce57d706875225f06",
+    "TASKS-F-SETUP-V1": "157745a22619b3562a4afcfaf3588790410b2bdc47b051db34b9daa8b0bc963b",
+    "PROD-001": "454dc19ea2197ea129c0dd639569e2576e7e03ca0bb7160cf7ff748b67a34d17"
   }
 }

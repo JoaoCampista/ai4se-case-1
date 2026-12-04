@@ -3,11 +3,12 @@ id: CONST-001
 kind: constitution
 title: Constitution — camada de governança computável
 parent: none
-version: 1.1.0
+version: 1.2.0
 status: in_review
 owners: [maintainers]
-last_updated: 2026-10-26
+last_updated: 2026-12-04
 status_history:
+  - { version: 1.2.0, status: in_review, date: 2026-12-04, note: "primeiro preenchimento da §2 pela ADR-002 (bump minor); a stack TypeScript, React e Node é do mantenedor (2026-12-04); as escolhas internas aguardam o G2 dele" }
   - { version: 1.1.0, status: in_review, date: 2026-10-26, note: "evolução do template solicitada pelo mantenedor; contratos de tooling, design e evidência; stack segue pendente" }
   - { version: 1.0.0, status: approved, date: 2026-09-05, note: "adoção do método SDD (ADR-001); stack a definir no bootstrap" }
 ---
@@ -29,10 +30,10 @@ Tudo o que estiver aqui é regra; o linter, os hooks e o agente devem cobrá-las
 
 | Camada | Decisão | ADR |
 |---|---|---|
-| Linguagem/runtime | a definir no bootstrap | ADR-002 (pendente) |
-| Framework | a definir no bootstrap | ADR-002 (pendente) |
-| Persistência | a definir no bootstrap | ADR-002 (pendente) |
-| Testes / lint | a definir no bootstrap | ADR-002 (pendente) |
+| Linguagem/runtime | TypeScript estrito; Node 22 ou mais novo; monorepo npm workspaces | ADR-002 |
+| Framework | Express 5 no servidor; React 19 com Vite no front | ADR-002 |
+| Persistência | nenhuma no esqueleto; entra por Revisão da ADR-002 quando uma feature pedir | ADR-002 |
+| Testes / lint | Vitest (supertest, Testing Library); ESLint com fronteiras e Prettier | ADR-002 |
 
 Preencher esta tabela pela primeira vez (ADR-002, no bootstrap) é bump `minor` da versão corrente, aprovado no gate G2. Trocar uma linha depois disso exige ADR-v2 (`supersedes`) e bump `major`.
 
@@ -78,6 +79,7 @@ com uma linha por regra apontando lint/fronteira/hook/ratchet — o lint rejeita
 entrega a semente DS-00 (arquitetura/fronteiras), DS-06 (testes) e DS-07 (nomes). Ver Regra 13 em AGENTS.md.
 
 ## Changelog
+- 1.2.0 (2026-12-04): §2 preenchida pela ADR-002 (TypeScript, React, Node; Express, Vite, Vitest).
 - 1.1.0 (2026-10-26): design por estado, escopo do parsing explícito e tooling validado por snapshot; stack permanece em aberto.
 - 1.0.0 (2026-09-05): versão inicial (§1–§13 + §14 Design System).
 

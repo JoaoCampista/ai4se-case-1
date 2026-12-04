@@ -1,10 +1,10 @@
-.PHONY: help setup doctor sdd lint test check _check check-verdict test-mutations harness painel junction-check codex-hooks
+.PHONY: help setup doctor sdd lint test check _check check-verdict test-mutations harness painel junction-check codex-hooks install dev-api dev-web produto
 help:
 	@printf '%s\n' 'setup: instala hooks e gera índice' 'doctor: verifica ambiente sem alterar' 'sdd: atualiza índice + lint + drift' \
 	  'check: o portão do marco (lint + drift + testes herméticos, sem gerar arquivos); grava o veredito em .sdd/check-verdict' \
 	  'check-verdict: mostra o último veredito e se ele é do HEAD' 'junction-check [BASE=origin/main]: na junção, só as travas que leem o que mudou' \
 	  'harness [HORAS=24] [JSON=1]: mede o harness pelo registro de cada rodada de hook' 'painel: tasks por estado, clarificações e pendências' \
-	  'test-mutations: contraprovas em cópias temporárias' 'codex-hooks: instala o adaptador do Codex (.codex/hooks.json)'
+	  'install: instala as dependências do produto pelo lockfile' 'dev-api / dev-web: sobe o servidor (porta 3000) e o front (porta 5173)' 'produto: tipos, lint com fronteiras e testes do produto' 'test-mutations: contraprovas em cópias temporárias' 'codex-hooks: instala o adaptador do Codex (.codex/hooks.json)'
 setup:
 	bash scripts/setup.sh
 doctor:
@@ -26,6 +26,19 @@ check:
 _check: lint
 	bash scripts/sdd/spec-drift.sh
 	$(MAKE) test
+	$(MAKE) produto
+# O produto (ADR-002): tipos, lint com fronteiras e testes de todos os workspaces. Falha com instrução sem as dependências.
+produto:
+	@[ -d node_modules ] || { echo 'produto: dependências ausentes; rode make install (npm ci) e repita' >&2; exit 1; }
+	npm run typecheck
+	npm run lint
+	npm test
+install:
+	npm ci
+dev-api:
+	npm run dev:api
+dev-web:
+	npm run dev:web
 check-verdict:
 	@bash scripts/sdd/check-verdict.sh show
 test-mutations:

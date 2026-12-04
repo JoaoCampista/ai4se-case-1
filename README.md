@@ -1,24 +1,38 @@
-# SDLC Template — spec antes de código
+# AI4SE · Case 1 — front React e servidor Node em TypeScript, ao vivo com SDD
 
-Base de templates, instruções e verificações para iniciar projetos com desenvolvimento dirigido por especificação (SDD). Evolui o método do ai-4sdlc-platform (CEIA/UFG) com aprendizados do uso no Spectrolite, sem herdar sua stack ou seu produto.
+Repositório do case do Grupo de Estudos AI4SE (CEIA/UFG e INF/UFG). Parte do [sdlc-template](https://github.com/JoaoCampista/sdlc-template): spec antes de código, harness de hooks do Claude Code e commit rastreável. O esqueleto já está pronto; a feature do encontro é especificada e construída ao vivo.
 
 ## Começar
 
-Use **Use this template** no GitHub, ou copie o conteúdo para um novo repositório. Para estudar/manter esta base:
+Requer Node 22 ou mais novo, Git, jq, Python 3.9+ e Bash. `make` facilita os comandos.
 
 ```bash
-git clone https://github.com/JoaoCampista/sdlc-template.git
-cd sdlc-template
-bash scripts/setup.sh
-make check
-claude
+git clone https://github.com/JoaoCampista/ai4se-case-1.git
+cd ai4se-case-1
+make install   # dependências do produto, pelo lockfile
+make setup     # hooks do Git, índice das specs e marcas locais
+make check     # specs, testes do método, tipos, lint, fronteiras e testes do produto
+claude         # abra a sessão na raiz e confira o bloco "## Estado SDD"
 ```
 
-Requer Bash 3.2+, Git, jq e Python 3.9+ (biblioteca padrão; sem instalar pacotes Python). `make` facilita os comandos. macOS e Linux são os alvos do tooling; Windows/WSL não foi validado nesta evolução.
+Para ver o produto: `make dev-api` (servidor em http://localhost:3000) e, em outro terminal, `make dev-web` (front em http://localhost:5173). A tela mostra se o servidor está no ar.
 
-Para criar um produto, descreva o caso. O fluxo define produto → stack por ADR-002 → esqueleto → features. Configure identidade e remoto do **seu** projeto antes de commitar/publicar. Setup não configura identidade, instala dependências, cria commits, limpa trabalho local nem troca remotos.
+O roteiro do encontro está em [docs/case.md](docs/case.md).
 
-## O que vem na base
+## O que já existe
+
+| Caminho | O que é |
+|---|---|
+| packages/contract | Rotas e formatos (zod): a fonte única entre front e servidor |
+| apps/api | Servidor Node com Express: `createApp` e a rota de saúde |
+| apps/web | Front React com Vite: tela de saúde com carregando, pronto e erro |
+| .specs/ | Produto (PROD-001), stack (ADR-002), esqueleto (F-SETUP-V1) e convenções (DS-00, DS-06, DS-07) |
+| .claude/harness.json | O que é deste projeto: caminhos de tela e de arquitetura, formatador e lint pós-edição, travas da junção |
+| eslint.config.js | Lint e as fronteiras: o front não importa o servidor, o servidor não importa o front, o contrato não importa ninguém |
+
+## Método
+
+### O que vem do template
 
 | Caminho | Uso |
 |---|---|
