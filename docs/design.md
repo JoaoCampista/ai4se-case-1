@@ -13,20 +13,3 @@ Antes de concluir, construa, execute e inspecione as imagens. Salve em docs/imag
 Uma árvore de acessibilidade ou screenshot não prova teclado, foco durante transições ou leitor de tela. Execute os testes interativos previstos e declare o que não foi verificado. Uma task pode estar implementada e continuar pendente de validação visual.
 
 Previews reproduzíveis usam dados fictícios e estado injetado, sem depender de rede ou operação assíncrona para chegar à tela certa. Separe recomendações de plataforma das regras normativas do produto e marque fonte, versão e incerteza. O comando /design-review orienta essa conferência; adaptadores específicos seguem docs/templates/stack-adapter.md.
-
-## Ferramenta de desenho deste projeto: Figma
-
-A ferramenta de desenho do case é o **Figma** (telas) e o **FigJam** (diagramas de arquitetura). É por ela que os subagentes `design` e `arquiteto` trabalham quando o harness avisa que a tela ou a arquitetura mudou.
-
-- **Arquivo do case:** a definir pelo mantenedor. Cole aqui o link do arquivo do Figma com as telas e o do FigJam com a arquitetura; sem o link, o subagente registra a referência só no design.md, com as capturas.
-- **Identidade visual:** a do CEIA (o Design System do CEIA no Figma é a fonte de cores, tipografia e componentes). Tokens entram no código por decisão registrada, não por cópia solta.
-- **Acesso do agente:** as ferramentas do Figma chegam pelo conector ou plugin do Figma ligado no Claude Code de quem conduz. Os subagentes as carregam por ToolSearch. Se o conector não estiver ligado, o subagente diz isso no relatório e não inventa a tela.
-
-Como o harness e o Figma se encontram:
-
-1. Os caminhos de tela (`apps/web/src`, `apps/web/index.html`) e de arquitetura (`apps/api/src`, `packages/contract/src`, os manifestos) estão em `.claude/harness.json` (roles).
-2. Quando esses caminhos mudam depois do último pedido ao subagente, o fim do turno avisa ("MUDOU sem o design", "MUDOU sem o arquiteto") e o lembrete volta a cada pedido e a cada sessão. Por padrão é aviso; para travar o fim do turno, declare `"modes": {"papeis": "bloqueia"}`.
-3. A sessão principal chama o subagente (`design` ou `arquiteto`) com o F-ID, os caminhos e o que mudou. Ele iguala o Figma ou o FigJam ao que foi construído, ou devolve a lista de diferenças, e a marca avança.
-
-O harness não lê o Figma: ele compara caminhos e marcas no Git. Quem confere o desenho é o subagente, e o "aprovado" visual continua sendo de uma pessoa.
-

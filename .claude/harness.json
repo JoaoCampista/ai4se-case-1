@@ -1,22 +1,11 @@
 {
   "roles": {
     "arquiteto": {
-      "paths": [
-        "apps/api/src",
-        "packages/contract/src",
-        "package.json",
-        "apps/api/package.json",
-        "apps/web/package.json",
-        "packages/contract/package.json",
-        "apps/web/vite.config.ts"
-      ],
+      "paths": [],
       "pedido": "atualizar os diagramas de arquitetura e relatar as divergências entre o código e os documentos"
     },
     "design": {
-      "paths": [
-        "apps/web/src",
-        "apps/web/index.html"
-      ],
+      "paths": [],
       "pedido": "conferir a referência visual e o design.md contra a tela que mudou e atualizar o que divergir"
     }
   },
@@ -24,180 +13,24 @@
   "fences": [
     {
       "name": "hooks",
-      "run": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-p",
-        "test_hooks.py"
-      ],
-      "paths": [
-        ".claude",
-        "scripts/sdd",
-        "scripts/tests"
-      ]
+      "run": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_hooks.py"],
+      "paths": [".claude", "scripts/sdd", "scripts/tests"]
     },
     {
       "name": "tooling",
-      "run": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-p",
-        "test_tooling.py"
-      ],
-      "paths": [
-        "scripts",
-        ".specs",
-        "Makefile"
-      ]
+      "run": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_tooling.py"],
+      "paths": ["scripts", ".specs", "Makefile"]
     },
     {
       "name": "harness",
-      "run": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-p",
-        "test_harness.py"
-      ],
-      "paths": [
-        ".claude",
-        "scripts/sdd",
-        "scripts/tests",
-        "Makefile"
-      ]
+      "run": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_harness.py"],
+      "paths": [".claude", "scripts/sdd", "scripts/tests", "Makefile"]
     },
     {
       "name": "team",
-      "run": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-p",
-        "test_team.py"
-      ],
-      "paths": [
-        ".claude",
-        "scripts/sdd",
-        "scripts/tests"
-      ]
-    },
-    {
-      "name": "tipos",
-      "run": [
-        "npm",
-        "run",
-        "typecheck"
-      ],
-      "paths": [
-        "apps",
-        "packages",
-        "tsconfig.base.json",
-        "package.json"
-      ]
-    },
-    {
-      "name": "lint-e-fronteiras",
-      "run": [
-        "npm",
-        "run",
-        "lint"
-      ],
-      "paths": [
-        "apps",
-        "packages",
-        "eslint.config.js",
-        "scripts/check-workspaces.mjs",
-        "package.json"
-      ]
-    },
-    {
-      "name": "testes-do-produto",
-      "run": [
-        "npm",
-        "test"
-      ],
-      "paths": [
-        "apps",
-        "packages",
-        "package.json"
-      ]
-    },
-    {
-      "name": "case",
-      "run": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-p",
-        "test_case.py"
-      ],
-      "paths": [
-        "apps",
-        "packages",
-        ".claude",
-        "Makefile",
-        "eslint.config.js",
-        "scripts/check-workspaces.mjs",
-        "scripts/tests"
-      ]
+      "run": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_team.py"],
+      "paths": [".claude", "scripts/sdd", "scripts/tests"]
     }
   ],
-  "long_runs": [
-    "check",
-    "test",
-    "test-integration",
-    "test-mutations",
-    "produto"
-  ],
-  "post_edit": [
-    {
-      "name": "formato",
-      "match": [
-        "apps/*",
-        "packages/*",
-        "*.config.js",
-        "*.config.ts"
-      ],
-      "run": [
-        "npx",
-        "--no-install",
-        "prettier",
-        "--write",
-        "{file}"
-      ],
-      "timeout": 20
-    },
-    {
-      "name": "lint",
-      "match": [
-        "apps/*.ts",
-        "apps/*.tsx",
-        "packages/*.ts"
-      ],
-      "run": [
-        "npx",
-        "--no-install",
-        "eslint",
-        "{file}"
-      ],
-      "timeout": 30
-    }
-  ]
+  "long_runs": ["check", "test", "test-integration", "test-mutations"]
 }
